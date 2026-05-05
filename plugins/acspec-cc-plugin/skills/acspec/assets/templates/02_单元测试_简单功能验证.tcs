@@ -1,0 +1,30 @@
+// Name: 单元测试_简单功能验证
+// Author: Claude Code
+// Date: 2026-04-04
+
+// 测试要点：
+// 1. 验证在写入指定寄存器值后，目标寄存器能正确响应
+// 2. 使用 check 命令进行一次性状态检测
+// 3. 测试完成后系统自动还原到初始状态
+
+use unit
+
+write M0100, 1
+write M0100, 0
+write M0101, 1
+write M0106, 1
+
+write R5300, 100
+write R5301, 200
+
+write X2, 0
+write X3, 1
+delay 0.1
+write X2, 1
+write X3, 0
+
+check R1126, 48
+check Y24, 1
+
+write X18, 1
+delay 0.2

@@ -1,0 +1,51 @@
+// Name: 单元测试_多段动作测试
+// Author: Claude Code
+// Date: 2026-04-04
+
+// 测试要点：
+// 1. 测试分阶段执行的复杂动作（如关模6段、开模4段等）
+// 2. 每段验证关键状态值
+// 3. 验证段数与实际执行的一致性
+
+use unit
+
+write M0100, 1
+write M0100, 0
+write M0101, 1
+write M0106, 1
+
+write R5338, 1
+write R6451, 6
+write R6402, 850
+write R6406, 650
+write R6410, 450
+write R6414, 250
+write R6422, 50
+
+write AI0, 9.5
+write AI2, 0
+
+write M0107, 1
+write X2, 0
+write X3, 1
+write X2, 1
+write X3, 0
+
+watch Y24, 1
+watch Y9, 1
+
+check R1126, 48
+write AI0, 8.1
+check R1126, 49
+write AI0, 5
+check R1126, 50
+write AI0, 3
+check R1126, 51
+write AI0, 1
+check R1126, 53
+
+unwatch Y24
+unwatch Y9
+write X18, 1
+delay 0.2
+check_poll R2200, 17657

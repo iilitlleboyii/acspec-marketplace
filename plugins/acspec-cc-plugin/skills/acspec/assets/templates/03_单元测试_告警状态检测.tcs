@@ -1,0 +1,33 @@
+// Name: 单元测试_告警状态检测
+// Author: Claude Code
+// Date: 2026-04-04
+
+// 测试要点：
+// 1. 验证特定条件触发时，告警寄存器能正确上报告警状态
+// 2. 使用 check_poll 进行轮询检测（告警状态必须用轮询）
+// 3. 检测多个告警位的组合状态
+
+use unit
+
+write M0100, 1
+write M0100, 0
+write M0101, 1
+write M0106, 1
+
+write R5300, 100
+write R5301, 200
+write AI0, 9.5
+write AI2, 0
+
+write M0107, 1
+write X2, 0
+write X3, 1
+write X2, 1
+write X3, 0
+
+check_poll R2200, 17657
+check_poll R2200, 6000 | 6005 | 6010
+check_poll R2200, 6000 & 6005 & 6010
+
+write X18, 1
+delay 0.2

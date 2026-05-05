@@ -1,0 +1,36 @@
+// Name: 单元测试_循环任务测试
+// Author: Claude Code
+// Date: 2026-04-04
+
+// 测试要点：
+// 1. 使用 schedule: 定时执行一次任务
+// 2. 使用 loop: 按时间重复执行任务
+// 3. 使用 count: 按次数重复执行任务
+
+use unit
+
+write M0100, 1
+write M0100, 0
+write M0101, 1
+
+schedule 5 {
+    write M0107, 1
+    check R1126, 48
+}
+
+loop 10 {
+    write X2, 0
+    write X3, 1
+    delay 0.5
+    write X2, 1
+    write X3, 0
+    delay 0.5
+}
+
+count 5 {
+    write M0107, 1
+    delay 1
+    check R1126, 48
+}
+
+write X18, 1

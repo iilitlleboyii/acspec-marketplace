@@ -1,0 +1,18 @@
+{
+  "name": "acspec-plugins",
+  "owner": {
+    "name": "Yuxh",
+    "email": "yuxh00@foxmail.com"
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "description": "提供 acspec 语言相关插件"
+  },
+  "plugins": [
+    {
+      "name": "acspec-cc-plugin",
+      "source": "./plugins/acspec-cc-plugin",
+      "description": "提供 acspec 语言相关服务，比如 /acspec 技能"
+    }
+  ]
+}

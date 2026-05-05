@@ -1,0 +1,9 @@
+{
+  "name": "acspec-cc-plugin",
+  "description": "AcSpec 专属 Claude Code 插件",
+  "version": "1.1.0",
+  "author": {
+    "name": "Yuxh",
+    "email": "yuxh00@foxmail.com"
+  }
+}

@@ -1,0 +1,36 @@
+// Name: 初始化_参数配置
+// Author: Claude Code
+// Date: 2026-04-04
+
+// 测试要点：
+// 配置控制器系统自动化测试的基础参数环境，确保测试前系统处于已知状态
+
+use init
+
+write R0547, 3
+write R0550, 49
+write R7304, 1
+
+write R4200, 0
+write R4201, 0
+write R4202, 0
+write R4203, 0
+write R4204, 0
+write R4205, 0
+write R4206, 0
+write R4207, 0
+write R4208, 0
+write R4209, 0
+write R4210, 0
+
+write R4300, 0
+write R4301, 0
+write R4302, 0
+write R4303, 0
+write R4304, 0
+write R4305, 0
+write R4306, 0
+write R4307, 0
+write R4308, 0
+write R4309, 0
+write R4310, 0

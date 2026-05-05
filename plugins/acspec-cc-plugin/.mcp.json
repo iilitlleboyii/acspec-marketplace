@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "acspec": {
+      "type": "stdio",
+      "command": "acspec-next-mcp-server",
+      "args": []
+    }
+  }
+}

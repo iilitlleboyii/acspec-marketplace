@@ -1,0 +1,44 @@
+// Name: 单元测试_间隙检测安全监控
+// Author: Claude Code
+// Date: 2026-04-04
+
+// 测试要点：
+// 1. 在测试步骤之间插入安全检测（如急停、告警）
+// 2. watch/watch_poll 与 unwatch 成对使用
+// 3. 步骤执行时自动进行间隙检测，异常时立即中断
+
+use unit
+
+write M0100, 1
+write M0100, 0
+write M0101, 1
+write M0106, 1
+
+write R5338, 1
+write R6451, 6
+write AI0, 9.5
+write AI2, 0
+
+write M0107, 1
+write X2, 0
+write X3, 1
+write X2, 1
+write X3, 0
+
+watch Y24, 1
+watch Y9, 1
+watch_poll R2200, 0
+
+check R1126, 48
+write AI0, 8.1
+check R1126, 49
+write AI0, 5
+check R1126, 50
+
+unwatch Y24
+unwatch Y9
+unwatch R2200
+
+write X18, 1
+delay 0.2
+check_poll R2200, 17657

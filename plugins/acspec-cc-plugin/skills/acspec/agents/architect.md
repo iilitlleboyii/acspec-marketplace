@@ -147,8 +147,9 @@ check 全自动模式, 关
 
 **调用语法检查工具**：
 ```
-CALL Read(filePath="C:\\Users\\Axian\\.claude\\skills\\acspec\\references\\grammar.md")
+CALL Read(filePath="技能根目录/references/grammar.md")
 ```
+（技能根目录即本文件所在的 `agents/` 的上一级目录）
 
 **查阅目的**：
 - 确认命令的正确语法格式（如 check_poll 支持多值写法）
@@ -182,6 +183,8 @@ check_poll 告警, 电热未开
 - 每行一个命令，格式：`命令类型 目标对象, 操作值`
 - 使用用户原始的业务术语，不要修改或简化
 - watch/watch_poll 必须配对 unwatch
+- 🔴 **行序即执行序**：Coder 阶段会把伪代码**一比一**转换成最终脚本（逐行填入地址和数值，不增删、不重排、不合并），因此伪代码每一行的位置就是最终脚本的执行顺序。请按真实测试的执行顺序认真编排行序，确定下来的顺序就是用户确认的合同
+- 语义分析表格的步骤编号、顺序必须与伪代码完全同步
 
 ---
 
